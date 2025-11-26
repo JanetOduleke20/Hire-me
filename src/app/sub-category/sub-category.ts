@@ -25,7 +25,7 @@ export class SubCategory implements OnInit{
     })
   }
 
-  category = '';
+  category_id = 0;
   added_items:any = [];
   add(event:any) {
     this.added_items.push(event.target.value);
@@ -34,9 +34,9 @@ export class SubCategory implements OnInit{
 
   message = '';
   addSubCategories() {
-    if (this.category && this.added_items.length > 0) {
+    if (this.category_id && this.added_items.length > 0) {
       // Send data to the backend
-      const data  = {category: this.category, subcategories: this.added_items};
+      const data  = {category_id: this.category_id, subcategories: this.added_items};
 
       this._http.post('http://localhost/HireMe/subcategories', data).subscribe((response:any) => {
         if (response.status === 200) {

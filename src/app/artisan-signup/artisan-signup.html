@@ -1,0 +1,79 @@
+<div class="card mx-auto border border-1 shadow-sm px-2 my-5 mx-3 py-1 col-12 col-md-4">
+    <h5 class="text-center">Register</h5>
+    <form action="" [formGroup]="signupForm">
+        <!-- Display error messages -->
+        <span class="text-center text-danger">{{message}}</span>
+
+        
+        <div class="form-group mb-2">
+            <label class="fw-medium" for="">First Name</label>
+            <input type="text" class="form-control" formControlName="first_name"
+                [class.is-invalid]="signupForm.get('first_name')?.errors && signupForm.get('first_name')?.touched"
+                [class.is-valid]="!signupForm.get('first_name')?.errors && signupForm.get('first_name')?.touched">
+            @if (signupForm.get('first_name')?.errors && signupForm.get('first_name')?.dirty) {
+            <span class="text-danger" *ngIf="signupForm.get('first_name')?.hasError('required')">First name cannot be
+                empty</span>
+
+            }
+        </div>
+
+        <div class="form-group mb-2">
+            <label class="fw-medium" for="">Last Name</label>
+            <input type="text" class="form-control" formControlName="last_name"
+                [class.is-invalid]="signupForm.get('last_name')?.errors && signupForm.get('last_name')?.touched"
+                [class.is-valid]="!signupForm.get('last_name')?.errors && signupForm.get('last_name')?.touched">
+            @if (signupForm.get('last_name')?.errors && signupForm.get('last_name')?.dirty) {
+            <span class="text-danger" *ngIf="signupForm.get('last_name')?.hasError('required')">Last name cannot be
+                empty</span>
+            }
+        </div>
+
+        <div class="form-group mb-2">
+            <label class="fw-medium" for="">Email Address</label>
+            <input type="email" class="form-control" formControlName="email"
+                [class]="signupForm.get('email')?.errors && signupForm.get('email')?.touched ? 'invalid' : ''"
+                [class.is-valid]="!signupForm.get('email')?.errors && signupForm.get('email')?.touched">
+            @if (signupForm.get('email')?.errors && signupForm.get('email')?.dirty) {
+            <span class="text-danger" *ngIf="signupForm.get('email')?.hasError('required')">Email address cannot be
+                empty</span>
+            <span class="text-danger" *ngIf="signupForm.get('email')?.hasError('email')">E-mail must be a valid email
+                address</span>
+
+            }
+        </div>
+
+        <div class="form-group mb-2">
+            <label class="fw-medium" for="">Password</label>
+            <input type="password" [(ngModel)]="password" class="form-control" formControlName="password"
+                [class.is-invalid]="signupForm.get('password')?.errors && signupForm.get('password')?.touched"
+                [class.is-valid]="!signupForm.get('password')?.errors && signupForm.get('password')?.touched">
+            @if (signupForm.get('password')?.errors && signupForm.get('password')?.dirty) {
+            <span class="text-danger" *ngIf="signupForm.get('password')?.hasError('pattern')">Password must contain at
+                least one uppercase, one lowercase, one number and one special character, and must not be less than 8
+                characters.</span>
+
+            }
+        </div>
+        <div class="form-group mb-2">
+            <label class="fw-medium" for="">Confirm password</label>
+            <input type="password" (keyup)="confirmPassword()" [(ngModel)]="confirm_password" class="form-control"
+                formControlName="confirm_password"
+                [class.is-invalid]="signupForm.get('confirm_password')?.errors && signupForm.get('confirm_password')?.touched && !sameAs"
+                [class.is-valid]="!signupForm.get('confirm_password')?.errors && signupForm.get('confirm_password')?.touched && sameAs">
+            @if (signupForm.get('confirm_password')?.errors && signupForm.get('confirm_password')?.dirty) {
+            <span class="text-danger" *ngIf="signupForm.get('confirm_password')?.hasError('required')">Confirm password
+                cannot be empty</span>
+            }
+            <span class="text-danger" *ngIf="!sameAs && signupForm.get('confirm_password')?.dirty">Passwords do not
+                match</span>
+
+        </div>
+        <div class="form-group my-2">
+            <button class="btn btn-md btn-dark w-100" (click)="register()"
+                [disabled]="!(sameAs || signupForm.valid)">Register</button>
+        </div>
+    </form>
+    <div class="mx-auto my-2">
+        <p>Already have an account <a href="" class="text-dark">Log in</a></p>
+    </div>
+</div>

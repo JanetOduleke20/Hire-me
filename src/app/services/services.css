@@ -1,0 +1,293 @@
+/* Modern Minimal Design - Services Component */
+
+/* Typography */
+h2 {
+    color: #1a1a1a;
+    letter-spacing: -0.5px;
+}
+
+/* Service Card */
+.service-card {
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    padding: 2rem;
+    transition: border-color 0.2s ease;
+}
+
+.service-card:hover {
+    border-color: #d0d0d0;
+}
+
+/* Form Elements */
+.form-label {
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}
+
+.service-input,
+.service-select {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    background-color: #ffffff;
+}
+
+.service-input:focus,
+.service-select:focus {
+    border-color: #1a1a1a;
+    box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.05);
+    outline: none;
+}
+
+.service-select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%231a1a1a' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+textarea.service-input {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Input Group */
+.input-group-text {
+    background-color: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-right: none;
+    color: #666;
+    border-radius: 8px 0 0 8px;
+}
+
+.input-group .service-input {
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+}
+
+.input-group .service-input:focus {
+    border-left: 1px solid #1a1a1a;
+}
+
+/* Service Mode Radio Buttons */
+.service-mode-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.75rem;
+}
+
+.service-mode-option {
+    position: relative;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.service-mode-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.mode-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.mode-label svg {
+    color: #b0b0b0;
+    transition: color 0.2s ease;
+}
+
+.service-mode-option:hover .mode-label {
+    border-color: #c0c0c0;
+    background-color: #fafafa;
+}
+
+.service-mode-option input[type="radio"]:checked ~ .mode-label {
+    border-color: #1a1a1a;
+    background-color: #f5f5f5;
+    color: #1a1a1a;
+}
+
+.service-mode-option input[type="radio"]:checked ~ .mode-label svg {
+    color: #1a1a1a;
+}
+
+/* Upload Area */
+.upload-area {
+    position: relative;
+    border: 2px dashed #d0d0d0;
+    border-radius: 8px;
+    background-color: #fafafa;
+    transition: all 0.2s ease;
+}
+
+.upload-area:hover {
+    border-color: #b0b0b0;
+    background-color: #f5f5f5;
+}
+
+.upload-input {
+    position: absolute;
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.upload-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1rem;
+    cursor: pointer;
+    margin: 0;
+}
+
+.upload-label svg {
+    color: #b0b0b0;
+    margin-bottom: 0.75rem;
+}
+
+.upload-text {
+    font-size: 0.95rem;
+    color: #333;
+    margin-bottom: 0.25rem;
+}
+
+.upload-hint {
+    font-size: 0.825rem;
+    color: #909090;
+}
+
+.upload-area:hover .upload-label svg {
+    color: #1a1a1a;
+}
+
+/* Image Preview */
+.image-preview {
+    position: relative;
+    display: inline-block;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+}
+
+.preview-img {
+    max-width: 200px;
+    max-height: 200px;
+    display: block;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.remove-image {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    padding: 0;
+}
+
+.remove-image:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+/* Buttons */
+.btn-action {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border-width: 1px;
+}
+
+.btn-dark {
+    background-color: #1a1a1a;
+    border-color: #1a1a1a;
+}
+
+.btn-dark:hover {
+    background-color: #000000;
+    border-color: #000000;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-outline-secondary {
+    border-color: #d0d0d0;
+    color: #666;
+    background-color: #ffffff;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #f5f5f5;
+    border-color: #b0b0b0;
+    color: #333;
+}
+
+/* Alert */
+.alert-danger {
+    background-color: #fff5f5;
+    color: #c53030;
+    border-radius: 8px;
+    padding: 1rem;
+    font-size: 0.9rem;
+}
+
+/* Form Text */
+.form-text {
+    font-size: 0.825rem;
+    color: #909090;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .service-card {
+        padding: 1.5rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .service-mode-group {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Smooth transitions */
+* {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Remove excessive animations */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

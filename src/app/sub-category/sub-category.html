@@ -15,10 +15,10 @@
                 <!-- Category Selection -->
                 <div class="form-group mb-4">
                     <label class="form-label small text-secondary mb-2">Main Category</label>
-                    <select class="form-select custom-select" [(ngModel)]="category">
+                    <select class="form-select custom-select" [(ngModel)]="category_id">
                         <option selected disabled>Select a category</option>
                         @for (item of categories; track $index) {
-                            <option value={{item[1]}}>{{item[1]}}</option>
+                            <option value={{item[0]}}>{{item[1]}}</option>
                         }
                     </select>
                 </div>

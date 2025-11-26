@@ -1,0 +1,180 @@
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <form class="col-12 col-lg-8 col-xl-6" [formGroup]="serviceForm">
+
+            <!-- Header -->
+            <div class="mb-5">
+                <h2 class="fw-light mb-2">Create Service Listing</h2>
+                <p class="text-secondary small mb-0">Showcase your artisan skills and services</p>
+            </div>
+
+            <!-- Error Message -->
+            @if (message) {
+                <div class="alert alert-danger border-0 mb-4" role="alert">
+                    {{message}}
+                </div>
+            }
+
+            <!-- Main Form -->
+            <div class="service-card">
+
+                <!-- Service Title -->
+                <div class="form-group mb-4">
+                    <label class="form-label small text-secondary mb-2">Service Title</label>
+                    <input 
+                        type="text" 
+                        class="form-control service-input" 
+                        placeholder="e.g., Professional Carpentry Services" formControlName="title">
+                </div>
+
+                <!-- Category & Subcategory Row -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-12">
+                        <label class="form-label small text-secondary mb-2">Category</label>
+                        <select class="form-select service-select" (change)="fetchSubcategory($event)" formControlName="category">
+                            <option selected disabled>Select category</option>
+                            @for (item of categories; track $index) {
+                                <option value="{{item[0]}}">{{item[1]}}</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label small text-secondary mb-2">Subcategory</label>
+                        
+                        <div class="row gap-1">
+                            @for (item of subcategories; track $index) {
+                                <div>
+                                    <input type="checkbox" value="{{item}}" (change)="selectSubCat(item)">
+                                    <label class="col-md-3 ms-1">{{item[1]}}</label>
+
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group mb-4">
+                    <label class="form-label small text-secondary mb-2">Description</label>
+                    <textarea 
+                        class="form-control service-input" 
+                        rows="4" 
+                        placeholder="Describe your service, experience, and what makes you unique..."></textarea>
+                    <small class="form-text text-secondary mt-1">Minimum 50 characters</small>
+                </div>
+
+                <!-- Mode of Service -->
+                <div class="form-group mb-4">
+                    <label class="form-label small text-secondary mb-2">Mode of Service</label>
+                    <div class="service-mode-group">
+                        <label class="service-mode-option">
+                            <input type="radio" name="serviceMode" value="onsite">
+                            <span class="mode-label">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                                    <polyline points="9 22 9 12 15 12 15 22"/>
+                                </svg>
+                                Onsite
+                            </span>
+                        </label>
+                        <label class="service-mode-option">
+                            <input type="radio" name="serviceMode" value="virtual">
+                            <span class="mode-label">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                    <line x1="8" y1="21" x2="16" y2="21"/>
+                                    <line x1="12" y1="17" x2="12" y2="21"/>
+                                </svg>
+                                Virtual
+                            </span>
+                        </label>
+                        <label class="service-mode-option">
+                            <input type="radio" name="serviceMode" value="hybrid">
+                            <span class="mode-label">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+                                </svg>
+                                Hybrid
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pricing & Duration Row -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label small text-secondary mb-2">Base Price</label>
+                        <div class="input-group">
+                            <span class="input-group-text">$</span>
+                            <input 
+                                type="number" 
+                                class="form-control service-input" 
+                                placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small text-secondary mb-2">Average Duration</label>
+                        <input 
+                            type="text" 
+                            class="form-control service-input" 
+                            placeholder="e.g., 2-3 hours">
+                    </div>
+                </div>
+
+                <!-- Keywords -->
+                <div class="form-group mb-4">
+                    <label class="form-label small text-secondary mb-2">Keywords</label>
+                    <input 
+                        type="text" 
+                        class="form-control service-input" 
+                        placeholder="e.g., carpentry, furniture, repair" (change)="addKeywords($event)">
+                    <small class="form-text text-secondary mt-1">Separate with commas for better searchability</small>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="form-group mb-4">
+                    <label class="form-label small text-secondary mb-2">Portfolio Images</label>
+                    <div class="upload-area">
+                        <input 
+                            type="file" 
+                            id="fileUpload" 
+                            class="upload-input" 
+                            (change)="uploadImages($event)"
+                            accept="image/*"
+                            multiple>
+                        <label for="fileUpload" class="upload-label">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            <span class="upload-text">Click to upload images</span>
+                            <span class="upload-hint">PNG, JPG up to 5MB each</span>
+                        </label>
+                    </div>
+                    
+                    <!-- Image Preview -->
+                    @if (previewUrl) {
+                        <div class="image-preview mt-3">
+                            <img src="{{previewUrl}}" alt="Preview" class="preview-img">
+                            <button type="button" class="remove-image" title="Remove image">×</button>
+                        </div>
+                    }
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex gap-2 pt-3">
+                    <button type="button" class="btn btn-outline-secondary btn-action flex-grow-1">
+                        Save as Draft
+                    </button>
+                    <button type="submit" class="btn btn-dark btn-action flex-grow-1">
+                        Publish Service
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+    </div>
+</div>
